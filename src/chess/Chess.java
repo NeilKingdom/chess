@@ -851,12 +851,13 @@ public class Chess implements Rules {
         int lpsX = lastPlayerSelected.getX();
         int lpsY = lastPlayerSelected.getY();
 
-        if(lastPlayerSelected == queen[1] && whitesTurn) {
+        int queenIndex = Arrays.asList(queen).indexOf(lastPlayerSelected);
+        if(queenIndex >= queen.length/2 && whitesTurn) {
             System.out.println("It is white's turn to move\n");
             whitesTurn = true;
             return false;
         }
-        else if (lastPlayerSelected == queen[0] && !whitesTurn) {
+        else if (queenIndex < queen.length/2 && !whitesTurn) {
             System.out.println("It is black's turn to move\n");
             whitesTurn = false;
             return false;
